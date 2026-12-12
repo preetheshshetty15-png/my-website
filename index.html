@@ -407,7 +407,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </section><section id="accounts" class="page hide"><div class="toolbar"><h2>Portfolio & accounts</h2><button class="btn" id="addAccount">＋ Add account</button></div><div class="grid metrics" id="portfolioKpis"></div><div class="card" style="margin-bottom:14px"><div class="charthead"><h2>Account Health &amp; Cash Flow</h2><small>Latest available statements · missing values clearly indicated</small></div><div id="accountsSnapshot"></div></div><div class="card" style="margin-bottom:14px"><div class="charthead"><div><h2>Update statement Balance &amp; Equity</h2><small>Use figures printed in your Exness PDF. This does not change trades or cash entries.</small></div></div><div class="broker-snapshot-form"><label>Account<select id="snapshotAccount"></select></label><label>Statement balance (USD)<input id="snapshotBalance" type="number" step="0.01" placeholder="e.g. 195.35"></label><label>Statement equity (USD)<input id="snapshotEquity" type="number" step="0.01" placeholder="e.g. 195.35"></label><label>Statement date<input id="snapshotDate" type="date"></label><button class="btn primary" id="saveSnapshot" type="button">Save broker snapshot</button></div><p class="sub" id="snapshotMessage">For historical statements only; this is not a live balance.</p></div><div class="card"><div class="charthead"><h2>All account balances</h2><small>Latest imported statement snapshot · not live prices</small></div><div id="accountRows"></div></div>
 <div class="card dated-cash-card" style="margin-top:14px"><div class="charthead"><div><h2>Deposits &amp; withdrawals — each account</h2><small>Open any account to view actual deposit and withdrawal dates, references and amounts.</small></div></div><div id="accountsCashHistory"></div></div>
 <div class="card" style="margin-top:14px"><div class="charthead"><h2>Appearance & privacy</h2></div><div class="buttons" id="themes"><button class="btn" data-theme="dark">Midnight</button><button class="btn" data-theme="black">True black</button><button class="btn" data-theme="light">Light</button><button class="btn" data-theme="ocean">Ocean</button><button class="btn" data-theme="plum">Royal Plum</button><button class="btn" data-theme="forest">Emerald</button><label>Accent <input type="color" id="accent" value="#8c8cff"></label><label>Profits <input type="color" id="profitColor" value="#20d5a1"></label><label>Losses <input type="color" id="lossColor" value="#ff7186"></label></div><p class="sub">This file saves locally in the browser. Download backups regularly and restore them when switching laptops.</p><button class="btn" id="restore">Restore JSON backup</button><input type="file" id="restoreFile" accept=".json" hidden></div></section><div class="footer">ARTHA by Preethesh · Desktop-first personal trading intelligence · Account equity is based on latest statements, not a live broker connection.</div></main></div>
-<div class="drawer hide" id="importModal"><div class="modal"><div class="toolbar"><h2>Import broker statement</h2><button class="btn" id="closeImport">✕</button></div><div class="form"><label>Account (automatically detected from PDF)<select id="targetAccount"></select></label><label>PDF, CSV or GTC Excel (.xlsx)<input type="file" id="statementFile" accept=".pdf,.csv,.xlsx"></label><label>Or paste complete CSV<textarea id="csvText" placeholder="Paste CSV including the header row"></textarea></label><label id="gtcReplaceWrap" style="display:none;align-items:flex-start;gap:9px;flex-direction:row"><input type="checkbox" id="gtcReplace" style="width:18px;height:18px;margin-top:2px"><span><b>Replace old GTC import for this account (required when correcting prior import)</b><small style="display:block;color:var(--mut);margin-top:3px">Replace ALL previously imported GTC trades and broker cash for this account, including wrong legacy records. Keep manually entered cash and other accounts. Automatic JSON backup.</small></span></label><div class="status" id="importStatus">Choose an Exness PDF. ARTHA will identify the account and import automatically after verifying the totals. GTC Excel may need manual confirmation. PDF and XLSX readers require internet.</div><button class="btn primary" id="importCommit">Import verified statement / repair existing records</button></div></div></div><div class="drawer hide" id="cashModal"><div class="modal"><div class="toolbar"><h2>Add cash transaction</h2><button class="btn" id="closeCash">✕</button></div><div class="form"><label>Account<select id="cashAccount"></select></label><label>Type<select id="cashType"><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></label><label>Date<input id="cashDate" type="date"></label><label>Amount USD<input id="cashAmount" type="number" min="0.01" step="0.01"></label><label>Note<input id="cashNote" placeholder="Optional"></label><button class="btn primary" id="saveCash">Save transaction</button></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<div class="drawer hide" id="importModal"><div class="modal"><div class="toolbar"><h2>Import broker statement</h2><button class="btn" id="closeImport">✕</button></div><div class="form"><label>Account (automatically detected from PDF)<select id="targetAccount"></select></label><label>PDF, CSV or GTC Excel (.xlsx)<input type="file" id="statementFile" accept=".pdf,.csv,.xlsx"></label><label>Or paste complete CSV<textarea id="csvText" placeholder="Paste CSV including the header row"></textarea></label><label id="gtcReplaceWrap" style="display:none;align-items:flex-start;gap:9px;flex-direction:row"><input type="checkbox" id="gtcReplace" style="width:18px;height:18px;margin-top:2px"><span><b>Repair legacy GTC import (only when the old trades are inaccurate)</b><small style="display:block;color:var(--mut);margin-top:3px">One-time repair only. Normal MT5 exports now merge by trade/deal ID without wiping earlier reports. Ticking this box deletes existing imported GTC trades and broker cash for THIS account; manual cash and other accounts remain. Automatic JSON backup.</small></span></label><div class="status" id="importStatus">Choose an Exness PDF. ARTHA will identify the account and import automatically after verifying the totals. GTC MT5 Excel merges automatically by broker trade/deal IDs. Select your GTC slot once; later imports will auto-match. PDF and XLSX readers require internet.</div><button class="btn primary" id="importCommit">Import verified statement / repair existing records</button></div></div></div><div class="drawer hide" id="cashModal"><div class="modal"><div class="toolbar"><h2>Add cash transaction</h2><button class="btn" id="closeCash">✕</button></div><div class="form"><label>Account<select id="cashAccount"></select></label><label>Type<select id="cashType"><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></label><label>Date<input id="cashDate" type="date"></label><label>Amount USD<input id="cashAmount" type="number" min="0.01" step="0.01"></label><label>Note<input id="cashNote" placeholder="Optional"></label><button class="btn primary" id="saveCash">Save transaction</button></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),num=s=>{const n=Number(String(s??'').replace(/,/g,''));return Number.isFinite(n)?n:0};
@@ -434,7 +434,7 @@ function migrateBrokerAccounts(existing, journal){
 }
 function moneyFactor(acct){return acct&&acct.currency==='USC'?0.01:1}
 function normalizedStatementDate(value){
- const t=String(value||'').trim();if(!t)return '';
+ const t=String(value||'').trim().replace(/^(\d{4})\.(\d{2})\.(\d{2})(?=\s|$)/,'$1-$2-$3');if(!t)return '';
  const m=t.match(/^(\d{4})\s+([A-Za-z]{3})\s+(\d{1,2})(?:,?\s+(\d{1,2}):(\d{2}))?/);
  if(m){const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],month=months.indexOf(m[2].toLowerCase());if(month>=0)return `${m[1]}-${pad(month+1)}-${pad(m[3])}T${pad(m[4]||'00')}:${m[5]||'00'}:00`;}
  const iso=t.match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::(\d{2}))?)?/);return iso?(iso[1]+'T'+(iso[2]||'00:00')+':'+(iso[3]||'00')):'';
@@ -806,6 +806,14 @@ function autoAccountForStatement(report){
  const registered=accounts.filter(a=>String(a.brokerNumber||'').trim()===number && a.broker===broker);
  if(registered.length===1){if(registered[0].currency!==cur)throw Error('Saved account currency conflicts with the statement.');return registered[0];}
  if(registered.length>1)throw Error('The broker account number appears in multiple ARTHA slots. Fix duplicate mappings in Accounts & Settings before importing.');
+ // Explicitly verified MT5 accounts: never route their first import to another free GTC slot.
+ const verifiedGTCSlots={'52812045':'gtc-usd-1','52190383':'gtc-usd-2'};
+ if(broker==='GTC'&&cur==='USD'&&Object.prototype.hasOwnProperty.call(verifiedGTCSlots,number)){
+  const slot=accounts.find(a=>a.id===verifiedGTCSlots[number]);
+  if(!slot)throw Error('GTC account '+number+' belongs to '+verifiedGTCSlots[number]+', but that ARTHA slot was not found. Please restore the default GTC account slots.');
+  if(slot.broker!=='GTC'||slot.currency!=='USD'||(slot.brokerNumber&&String(slot.brokerNumber)!==number))throw Error('The destination '+slot.name+' is already mapped to another broker account. No changes made.');
+  return slot;
+ }
  const compatible=accounts.filter(a=>a.broker===broker&&a.currency===cur&&!a.brokerNumber);
  if(compatible.length===1)return compatible[0];
  const preferred=compatible.find(a=>a.id===(broker+'-'+cur+'-1').toLowerCase()||a.id==='account-1');
@@ -824,7 +832,10 @@ function importComplete(){
  if(staged.currency&&acct.currency!==staged.currency)throw Error('Wrong currency: statement is '+staged.currency+', selected account is '+acct.currency+'.');
  if(staged.accountNumber&&acct.brokerNumber&&String(acct.brokerNumber)!==String(staged.accountNumber))throw Error('Account number mismatch: statement belongs to another slot.');
  if(staged.broker==='Exness')validateExnessReport(staged);
- if(staged.broker==='GTC'&&trades.some(t=>t.accountId===aid)&&!$('gtcReplace')?.checked)throw Error('GTC account has old imports. Tick Replace old GTC import and take a backup.');
+ if(staged.broker==='GTC'&&!$('gtcReplace')?.checked){
+  const legacy=trades.some(t=>t.accountId===aid && !(String(t.id).startsWith(aid+'::gtc-pos-') && /^\d+$/.test(String(t.id).slice((aid+'::gtc-pos-').length))));
+  if(legacy)throw Error('Old GTC trades lack reliable MT5 position IDs. Make a JSON backup and tick Replace old GTC import ONCE. Future MT5 statements will merge without replacement.');
+ }
  // Build changes in memory first. A failed reconciliation will not mutate or save anything.
  let nextTrades=trades.map(t=>({...t})),nextCash=cash.map(c=>({...c})),nextSnapshots={...snapshots};
  if(staged.broker==='GTC'&&$('gtcReplace')?.checked){
@@ -856,10 +867,15 @@ function importComplete(){
   if(alignedCash.length!==staged.cash.length)throw Error('Exness cash reconciliation failed; no changes saved.');
  }
  if(staged.broker==='GTC'){
-  const net=nextTrades.filter(t=>t.accountId===aid).reduce((v,t)=>v+num(t.net),0);
-  const brokerCash=nextCash.filter(c=>c.accountId===aid&&c.source==='GTC MT5 history');
+  // Compare ONLY transactions in this statement by exact broker IDs. Historical records outside
+  // the report's range remain untouched, permitting safe overlapping and partial MT5 exports.
+  const tradeIDs=new Set(staged.items.map(t=>aid+'::'+t.id));
+  const relevantTrades=nextTrades.filter(t=>tradeIDs.has(String(t.id)));
+  const net=relevantTrades.reduce((v,t)=>v+num(t.net),0);
+  const cashIDs=new Set(staged.cash.map(c=>aid+'::'+c.id));
+  const brokerCash=nextCash.filter(c=>cashIDs.has(String(c.id))&&c.source==='GTC MT5 history');
   const ds=brokerCash.filter(c=>c.type==='deposit').reduce((v,c)=>v+c.amount,0),ws=brokerCash.filter(c=>c.type==='withdrawal').reduce((v,c)=>v+c.amount,0);
-  if(Math.abs(net-staged.verifiedNet)>0.025||Math.abs(ds-staged.verifiedDeposits)>0.025||Math.abs(ws-staged.verifiedWithdrawals)>0.025)throw Error('GTC final reconciliation failed. No changes saved.');
+  if(relevantTrades.length!==staged.items.length||brokerCash.length!==staged.cash.length||Math.abs(net-staged.verifiedNet)>0.025||Math.abs(ds-staged.verifiedDeposits)>0.025||Math.abs(ws-staged.verifiedWithdrawals)>0.025)throw Error('GTC statement transaction reconciliation failed. No changes saved.');
  }
  let obsoleteTrades=0,obsoleteCash=0;
  if(staged.broker==='Exness'&&staged.periodStart&&staged.periodEnd){
